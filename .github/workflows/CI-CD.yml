@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   build:
-    name: CI - Lint and Build
+    name: CI - Build and Test
     runs-on: ubuntu-latest
 
     permissions:
@@ -26,7 +26,7 @@ jobs:
       pages: read
 
     steps:
-      - name: Checkout code
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -55,6 +55,7 @@ jobs:
   deploy-staging:
     name: CD - Deploy to Staging
     needs: build
+
     if: |
       (github.event_name == 'push' ||
        github.event_name == 'workflow_dispatch') &&
@@ -63,21 +64,23 @@ jobs:
     runs-on: ubuntu-latest
 
     permissions:
+      contents: read
       pages: write
       id-token: write
 
     environment:
-      name: github-pages
+      name: staging
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      - name: Deploy to GitHub Pages - Staging
+      - name: Deploy to Staging
         id: deployment
         uses: actions/deploy-pages@v4
 
   deploy-production:
     name: CD - Deploy to Production
     needs: build
+
     if: |
       (github.event_name == 'push' ||
        github.event_name == 'workflow_dispatch') &&
@@ -86,14 +89,15 @@ jobs:
     runs-on: ubuntu-latest
 
     permissions:
+      contents: read
       pages: write
       id-token: write
 
     environment:
-      name: github-pages
+      name: production
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      - name: Deploy to GitHub Pages - Production
+      - name: Deploy to Production
         id: deployment
         uses: actions/deploy-pages@v4
