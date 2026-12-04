@@ -3,22 +3,18 @@ name: Location Tracker CI-CD
 on:
   push:
     branches:
-      - development
+      - Development
       - main
 
   pull_request:
     branches:
-      - development
+      - Development
       - main
 
   workflow_dispatch:
 
 permissions:
   contents: read
-
-concurrency:
-  group: pages-${{ github.ref }}
-  cancel-in-progress: false
 
 jobs:
 
@@ -60,7 +56,7 @@ jobs:
     if: |
       (github.event_name == 'push' ||
        github.event_name == 'workflow_dispatch') &&
-      github.ref == 'refs/heads/development'
+      github.ref == 'refs/heads/Development'
 
     runs-on: ubuntu-latest
 
@@ -85,7 +81,13 @@ jobs:
       - deploy-staging
 
     if: |
-      (github.ref == 'refs/heads/development' ||
+      always() &&
+      needs.build.result == 'success' &&
+      (needs.deploy-staging.result == 'success' ||
+       needs.deploy-staging.result == 'skipped') &&
+      (github.event_name == 'push' ||
+       github.event_name == 'workflow_dispatch') &&
+      (github.ref == 'refs/heads/Development' ||
        github.ref == 'refs/heads/main')
 
     runs-on: ubuntu-latest
