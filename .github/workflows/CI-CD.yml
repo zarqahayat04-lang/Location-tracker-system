@@ -16,14 +16,15 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
+
   build:
     name: CI - Build and Test
     runs-on: ubuntu-latest
-
-    permissions:
-      contents: read
-      pages: read
 
     steps:
       - name: Checkout repository
@@ -79,12 +80,19 @@ jobs:
 
   deploy-production:
     name: CD - Deploy to Production
-    needs: build
+    needs:
+      - build
+      - deploy-staging
 
     if: |
+      always() &&
+      needs.build.result == 'success' &&
+      (needs.deploy-staging.result == 'success' ||
+       needs.deploy-staging.result == 'skipped') &&
       (github.event_name == 'push' ||
        github.event_name == 'workflow_dispatch') &&
-      github.ref == 'refs/heads/main'
+      (github.ref == 'refs/heads/development' ||
+       github.ref == 'refs/heads/main')
 
     runs-on: ubuntu-latest
 
