@@ -85,12 +85,6 @@ jobs:
       - deploy-staging
 
     if: |
-      always() &&
-      needs.build.result == 'success' &&
-      (needs.deploy-staging.result == 'success' ||
-       needs.deploy-staging.result == 'skipped') &&
-      (github.event_name == 'push' ||
-       github.event_name == 'workflow_dispatch') &&
       (github.ref == 'refs/heads/development' ||
        github.ref == 'refs/heads/main')
 
