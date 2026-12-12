@@ -17,8 +17,6 @@ permissions:
   contents: read
 
 jobs:
-
-  # CI - Build and Test for both branches
   build:
     name: CI - Build and Test
     runs-on: ubuntu-latest
@@ -50,7 +48,6 @@ jobs:
         with:
           path: ./dist
 
-  # CD - Staging ONLY for Development branch
   deploy-staging:
     name: CD - Deploy to Staging
     needs: build
@@ -76,7 +73,6 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-  # CD - Production ONLY for Main branch
   deploy-production:
     name: CD - Deploy to Production
     needs: build
