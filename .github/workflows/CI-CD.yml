@@ -18,6 +18,7 @@ permissions:
 
 jobs:
 
+  # CI - Build and Test for both branches
   build:
     name: CI - Build and Test
     runs-on: ubuntu-latest
@@ -49,6 +50,7 @@ jobs:
         with:
           path: ./dist
 
+  # CD - Staging ONLY for Development branch
   deploy-staging:
     name: CD - Deploy to Staging
     needs: build
@@ -74,21 +76,15 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
+  # CD - Production ONLY for Main branch
   deploy-production:
     name: CD - Deploy to Production
-    needs:
-      - build
-      - deploy-staging
+    needs: build
 
     if: |
-      always() &&
-      needs.build.result == 'success' &&
-      (needs.deploy-staging.result == 'success' ||
-       needs.deploy-staging.result == 'skipped') &&
       (github.event_name == 'push' ||
        github.event_name == 'workflow_dispatch') &&
-      (github.ref == 'refs/heads/Development' ||
-       github.ref == 'refs/heads/main')
+      github.ref == 'refs/heads/main'
 
     runs-on: ubuntu-latest
 
