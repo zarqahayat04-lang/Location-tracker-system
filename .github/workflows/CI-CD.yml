@@ -3,12 +3,12 @@ name: Location Tracker CI-CD
 on:
   push:
     branches:
-      - development
+      - Development
       - main
 
   pull_request:
     branches:
-      - development
+      - Development
       - main
 
   workflow_dispatch:
@@ -17,13 +17,11 @@ permissions:
   contents: read
 
 jobs:
+
+  # CI - Build and Test for both branches
   build:
     name: CI - Build and Test
     runs-on: ubuntu-latest
-
-    permissions:
-      contents: read
-      pages: read
 
     steps:
       - name: Checkout repository
@@ -52,6 +50,7 @@ jobs:
         with:
           path: ./dist
 
+  # CD - Staging ONLY for Development branch
   deploy-staging:
     name: CD - Deploy to Staging
     needs: build
@@ -59,7 +58,7 @@ jobs:
     if: |
       (github.event_name == 'push' ||
        github.event_name == 'workflow_dispatch') &&
-      github.ref == 'refs/heads/development'
+      github.ref == 'refs/heads/Development'
 
     runs-on: ubuntu-latest
 
@@ -77,6 +76,7 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
+  # CD - Production ONLY for Main branch
   deploy-production:
     name: CD - Deploy to Production
     needs: build
