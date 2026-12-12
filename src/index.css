@@ -1,40 +1,10 @@
-:root {
-  font-family: "Segoe UI", Arial, sans-serif;
-  color: #172b4d;
-  background: #eef4fb;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
 }
 
 body {
-  margin: 0;
   min-width: 320px;
-  min-height: 100vh;
-  background: linear-gradient(135deg, #eaf2ff, #f5f8fc);
-}
-
-button,
-select {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-button:focus-visible,
-select:focus-visible {
-  outline: 3px solid #93c5fd;
-  outline-offset: 3px;
-}
-
-#root {
-  min-height: 100vh;
-  padding: 40px 20px;
 }

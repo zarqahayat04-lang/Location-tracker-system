@@ -3,12 +3,12 @@ name: Location Tracker CI-CD
 on:
   push:
     branches:
-      - Development
+      - development
       - main
 
   pull_request:
     branches:
-      - Development
+      - development
       - main
 
   workflow_dispatch:
@@ -20,6 +20,10 @@ jobs:
   build:
     name: CI - Build and Test
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      pages: read
 
     steps:
       - name: Checkout repository
@@ -55,7 +59,7 @@ jobs:
     if: |
       (github.event_name == 'push' ||
        github.event_name == 'workflow_dispatch') &&
-      github.ref == 'refs/heads/Development'
+      github.ref == 'refs/heads/development'
 
     runs-on: ubuntu-latest
 
