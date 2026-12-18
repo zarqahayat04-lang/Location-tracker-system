@@ -29,6 +29,10 @@ From: ${startLocation}
 To: ${destination}`);
   }
 
+const handleReset = () => {
+    setStartLocation("");
+    setDestination("");
+  };
   return (
     <div className="app">
       <h1>Location Tracker System</h1>
@@ -75,9 +79,5 @@ To: ${destination}`);
     </div>
   );
 
-const handleReset = () => {
-    setStartLocation("");
-    setDestination("");
-  };
 }
 export default App;
