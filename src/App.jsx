@@ -69,16 +69,15 @@ To: ${destination}`);
         </select>
 
         <button onClick={findRoute}>Find Route</button>
+<button onClick={handleReset}>Reset</button>
+  
       </div>
     </div>
   );
+
+const handleReset = () => {
+    setStartLocation("");
+    setDestination("");
+  };
 }
-
 export default App;
-document.getElementById("resetSelections").addEventListener("click", function () {
-  const locationDropdown = document.getElementById("locationDropdown");
-
-  if (locationDropdown) {
-    locationDropdown.value = "";
-  }
-});
